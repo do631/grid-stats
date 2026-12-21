@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สรุปสถิติการใช้ไม้ 1–13 รายครึ่งชั่วโมง — XAUUSD GridEA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --brand: #0f4c81;
+      --brand-light: #e0f2fe;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .badge-gold {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #92400e;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .select-slot {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .select-slot:hover {
+      border-color: var(--brand);
+    }
+
+    .select-slot:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4) var(--space-6);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value.positive { color: var(--green); }
+    .kpi-value.negative { color: var(--red); }
+
+    .kpi-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Cards & Charts */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-6);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--brand);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .seg-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .charts-two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 980px) {
+      .charts-two-col {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    .chart-box {
+      position: relative;
+      height: 350px;
+      width: 100%;
+    }
+
+    .chart-box-sm {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Slot Pills Strip for Detail Drilldown */
+    .slot-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: var(--space-4);
+    }
+
+    .slot-chip {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .slot-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .slot-chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* Heatmap Matrix Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      min-width: 920px;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      padding: 9px 8px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.matrix th {
+      background: var(--surface-alt);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    table.matrix th:first-child,
+    table.matrix td:first-child {
+      text-align: left;
+      padding-left: 12px;
+      position: sticky;
+      left: 0;
+      background: var(--surface);
+      font-weight: 600;
+      z-index: 2;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.matrix th:first-child {
+      background: var(--surface-alt);
+      z-index: 3;
+    }
+
+    table.matrix tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    table.matrix tbody tr:hover td {
+      filter: brightness(0.97);
+    }
+
+    table.matrix tbody tr.selected-row td:first-child {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    table.matrix tbody tr.pause-row {
+      cursor: default;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    table.matrix tfoot td {
+      background: #f1f5f9;
+      font-weight: 700;
+      border-top: 2px solid var(--border-strong);
+      border-bottom: none;
+    }
+
+    table.matrix tfoot td:first-child {
+      background: #f1f5f9;
+    }
+
+    .cell-zero {
+      color: #cbd5e1;
+    }
+
+    .zone-badge {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .fallback-msg {
+      padding: var(--space-4);
+      background: var(--amber);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: var(--space-4); }
+      .card { padding: var(--space-4); }
+      .header-inner { padding: var(--space-3) var(--space-4); }
+      .kpi-value { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <h1>
+          กราฟสรุปการใช้ไม้ 1–13 และค่าเฉลี่ยรายครึ่งชั่วโมง
+          <span class="badge-gold">XAUUSD · Step 4.0 · 13 ไม้</span>
+        </h1>
+        <p class="subtitle" id="meta-subtitle">ข้อมูลจริงจากไฟล์ Backtest 1 พ.ค. – 27 พ.ย. 2026 (พักเที่ยง 12:00–13:00 น.)</p>
+      </div>
+      <div class="header-controls">
+        <label class="control-label" for="slot-select">ดูเจาะลึกช่วงเวลา:</label>
+        <select id="slot-select" class="select-slot" aria-label="เลือกช่วงเวลาครึ่งชั่วโมง"></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="chart-fallback" class="fallback-msg">ไม่สามารถโหลดไลบรารีกราฟจาก CDN ได้ กำลังแสดงผลข้อมูลผ่านตารางสรุปด้านล่าง</div>
+
+    <!-- KPI Summary Row (updates with selected slot or full day) -->
+    <section class="kpi-grid" aria-label="ตัวชี้วัดหลัก">
+      <div class="kpi-card">
+        <span class="kpi-label" id="kpi-1-lbl">จำนวนรอบทั้งหมด</span>
+        <div class="kpi-value" id="kpi-1-val">—</div>
+        <span class="kpi-caption" id="kpi-1-cap">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ค่าเฉลี่ยจำนวนไม้ต่อรอบ</span>
+        <div class="kpi-value" id="kpi-2-val">—</div>
+        <span class="kpi-caption" id="kpi-2-cap">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">สัดส่วนจบไวใน 1–4 ไม้</span>
+        <div class="kpi-value positive" id="kpi-3-val">—</div>
+        <span class="kpi-caption" id="kpi-3-cap">—</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">กำไรสุทธิรวม (Net Profit)</span>
+        <div class="kpi-value" id="kpi-4-val">—</div>
+        <span class="kpi-caption" id="kpi-4-cap">—</span>
+      </div>
+    </section>
+
+    <!-- Row 1: Overview Charts across all 30-min windows -->
+    <section class="charts-two-col">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">1. สัดส่วนและจำนวนไม้ที่ใช้ในแต่ละครึ่งชั่วโมง (09:00–15:30 น.)</h2>
+            <p class="card-desc">คลิกที่แท่งกราฟเพื่อเจาะลึกข้อมูลรายไม้ 1–13 ของครึ่งชั่วโมงนั้น</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="สลับหน่วยกราฟแท่ง">
+            <button type="button" class="seg-btn active" id="btn-stack-pct">สัดส่วน (%)</button>
+            <button type="button" class="seg-btn" id="btn-stack-cnt">จำนวนรอบ</button>
+          </div>
+        </div>
+        <div class="legend-pills">
+          <span class="legend-item"><span class="swatch" style="background:#10b981"></span>ไม้ 1 (จบไวที่สุด)</span>
+          <span class="legend-item"><span class="swatch" style="background:#0ea5e9"></span>ไม้ 2–4 (โซนปกติ)</span>
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>ไม้ 5–8 (เริ่มลากปานกลาง)</span>
+          <span class="legend-item"><span class="swatch" style="background:#ef4444"></span>ไม้ 9–13 (ลากลึกอันตราย)</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="stackedSlotChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">2. ค่าเฉลี่ยจำนวนไม้ต่อรอบ &amp; ไม้สูงสุดรายช่วงเวลา</h2>
+            <p class="card-desc">เปรียบเทียบช่วงเวลาที่กราฟนิ่งจบไว (ไม้เฉลี่ยต่ำ) เทียบกับช่วงลากยาว</p>
+          </div>
+        </div>
+        <div class="legend-pills">
+          <span class="legend-item"><span class="swatch" style="background:#0f4c81"></span>ไม้เฉลี่ยต่อรอบ (แท่ง)</span>
+          <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>ไม้สูงสุดที่เคยไปถึง (จุดกลม)</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="avgOrdersChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 2: Drilldown by Individual Order Level (1..13) for Selected Window / All Day -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title" id="drill-title">3. เจาะลึกรายไม้ 1 ถึง 13 — รวมทุกช่วงเวลาทั้งวัน</h2>
+          <p class="card-desc">ซ้าย: จำนวนรอบและเปอร์เซ็นต์ที่จบในแต่ละไม้ · ขวา: กำไรสุทธิเฉลี่ยต่อรอบ ($ USD) เมื่อปิดที่ไม้นั้น</p>
+        </div>
+      </div>
+
+      <div class="slot-strip" id="slot-chips" role="tablist" aria-label="เลือกครึ่งชั่วโมง"></div>
+
+      <div class="charts-two-col">
+        <div>
+          <h3 style="margin:0 0 8px;font-size:14px;color:var(--ink-secondary);">จำนวนครั้งที่ใช้แต่ละไม้ (ไม้ 1 – 13)</h3>
+          <div class="chart-box-sm">
+            <canvas id="levelCountChart"></canvas>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px;font-size:14px;color:var(--ink-secondary);">กำไรสุทธิเฉลี่ยต่อรอบแยกตามไม้ ($ USD)</h3>
+          <div class="chart-box-sm">
+            <canvas id="levelProfitChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Interactive Heatmap Matrix Table -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">4. ตาราง Heatmap เปรียบเทียบครบทุกครึ่งชั่วโมง × ไม้ 1–13</h2>
+          <p class="card-desc">สีเข้มแสดงจุดที่มีความถี่สูงหรือกำไร/ขาดทุนเด่นชัด (คลิกที่แถวใดก็ได้เพื่อดูกราฟเจาะลึกด้านบน)</p>
+        </div>
+        <div class="seg-group" role="group" aria-label="สลับข้อมูลในตาราง">
+          <button type="button" class="seg-btn active" data-mat="count">จำนวนรอบ</button>
+          <button type="button" class="seg-btn" data-mat="pct">สัดส่วน (%)</button>
+          <button type="button" class="seg-btn" data-mat="avg_profit">กำไรเฉลี่ย ($)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="matrix" id="heatmap-table">
+          <thead>
+            <tr id="matrix-thead"></tr>
+          </thead>
+          <tbody id="matrix-tbody"></tbody>
+          <tfoot id="matrix-tfoot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script id="app-data" type="application/json">{"meta": {"file": "GridEA_test_A13-14_S4.0_H0900-1530_P1200-1300.csv", "date_range": "1 พ.ค. – 27 พ.ย. 2026 (151 วันเทรด)", "total_cycles": 1523, "overall_avg_orders": 1.97, "overall_net_profit": 6863.65, "total_cuts": 2, "pct_1_to_4": 93.37, "pct_1_to_5": 96.26}, "slots": [{"key": "09:00", "label": "09:00–09:29", "is_pause": false, "total": 169, "avg_orders": 2.31, "max_orders": 13, "p95_orders": 7, "net_profit": -8186.44, "worst_float": -5730.6, "cuts": 2, "counts": [88, 34, 19, 11, 4, 2, 3, 4, 0, 1, 0, 0, 3], "pcts": [52.07, 20.12, 11.24, 6.51, 2.37, 1.18, 1.78, 2.37, 0.0, 0.59, 0.0, 0.0, 1.78], "avg_profits": [3.38, 8.97, 12.16, 30.27, 9.58, 22.62, 224.56, 50.57, null, 1191.11, null, null, -3834.5], "sum_profits": [297.2, 305.11, 231.13, 332.97, 38.32, 45.25, 673.69, 202.29, 0.0, 1191.11, 0.0, 0.0, -11503.51]}, {"key": "09:30", "label": "09:30–09:59", "is_pause": false, "total": 134, "avg_orders": 2.3, "max_orders": 13, "p95_orders": 5, "net_profit": 3713.65, "worst_float": -4664.9, "cuts": 0, "counts": [65, 28, 14, 12, 9, 1, 0, 3, 1, 0, 0, 0, 1], "pcts": [48.51, 20.9, 10.45, 8.96, 6.72, 0.75, 0.0, 2.24, 0.75, 0.0, 0.0, 0.0, 0.75], "avg_profits": [3.66, 8.69, 21.51, 26.85, 14.26, 1.71, null, 231.15, 4.47, null, null, null, 1780.67], "sum_profits": [238.15, 243.41, 301.2, 322.22, 128.36, 1.71, 0.0, 693.46, 4.47, 0.0, 0.0, 0.0, 1780.67]}, {"key": "10:00", "label": "10:00–10:29", "is_pause": false, "total": 141, "avg_orders": 1.82, "max_orders": 12, "p95_orders": 4, "net_profit": 962.5, "worst_float": -3374.31, "cuts": 0, "counts": [80, 34, 14, 7, 4, 0, 1, 0, 0, 0, 0, 1, 0], "pcts": [56.74, 24.11, 9.93, 4.96, 2.84, 0.0, 0.71, 0.0, 0.0, 0.0, 0.0, 0.71, 0.0], "avg_profits": [2.35, 7.02, 11.15, 36.32, 17.34, null, 24.36, null, null, null, null, 31.71, null], "sum_profits": [188.02, 238.66, 156.16, 254.25, 69.34, 0.0, 24.36, 0.0, 0.0, 0.0, 0.0, 31.71, 0.0]}, {"key": "10:30", "label": "10:30–10:59", "is_pause": false, "total": 119, "avg_orders": 1.87, "max_orders": 8, "p95_orders": 4, "net_profit": 628.59, "worst_float": -607.69, "cuts": 0, "counts": [61, 32, 17, 4, 2, 1, 1, 1, 0, 0, 0, 0, 0], "pcts": [51.26, 26.89, 14.29, 3.36, 1.68, 0.84, 0.84, 0.84, 0.0, 0.0, 0.0, 0.0, 0.0], "avg_profits": [2.39, 5.29, 9.57, 11.64, 1.7, 98.18, 0.56, 2.15, null, null, null, null, null], "sum_profits": [145.74, 169.33, 162.67, 46.56, 3.4, 98.18, 0.56, 2.15, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"key": "11:00", "label": "11:00–11:29", "is_pause": false, "total": 128, "avg_orders": 1.7, "max_orders": 8, "p95_orders": 4, "net_profit": 1432.12, "worst_float": -577.48, "cuts": 0, "counts": [80, 29, 9, 4, 4, 0, 0, 2, 0, 0, 0, 0, 0], "pcts": [62.5, 22.66, 7.03, 3.12, 3.12, 0.0, 0.0, 1.56, 0.0, 0.0, 0.0, 0.0, 0.0], "avg_profits": [2.46, 5.91, 11.24, 14.15, 9.82, null, null, 433.5, null, null, null, null, null], "sum_profits": [196.7, 171.41, 101.13, 56.61, 39.27, 0.0, 0.0, 867.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"key": "11:30", "label": "11:30–11:59", "is_pause": false, "total": 118, "avg_orders": 1.64, "max_orders": 11, "p95_orders": 4, "net_profit": 626.22, "worst_float": -2331.61, "cuts": 0, "counts": [79, 23, 8, 3, 2, 2, 0, 0, 0, 0, 1, 0, 0], "pcts": [66.95, 19.49, 6.78, 2.54, 1.69, 1.69, 0.0, 0.0, 0.0, 0.0, 0.85, 0.0, 0.0], "avg_profits": [2.28, 7.23, 7.78, 16.79, 0.27, 57.33, null, null, null, null, 52.04, null, null], "sum_profits": [180.1, 166.25, 62.26, 50.38, 0.53, 114.66, 0.0, 0.0, 0.0, 0.0, 52.04, 0.0, 0.0]}, {"key": "12:00", "label": "12:00–12:59 (พัก)", "is_pause": true, "total": 0, "avg_orders": 0.0, "max_orders": 0, "p95_orders": 0, "net_profit": 0.0, "worst_float": 0.0, "cuts": 0, "counts": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "pcts": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "avg_profits": [null, null, null, null, null, null, null, null, null, null, null, null, null], "sum_profits": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"key": "13:00", "label": "13:00–13:29", "is_pause": false, "total": 179, "avg_orders": 2.05, "max_orders": 13, "p95_orders": 5, "net_profit": 1827.64, "worst_float": -5047.83, "cuts": 0, "counts": [99, 27, 31, 10, 6, 1, 1, 2, 1, 0, 0, 0, 1], "pcts": [55.31, 15.08, 17.32, 5.59, 3.35, 0.56, 0.56, 1.12, 0.56, 0.0, 0.0, 0.0, 0.56], "avg_profits": [3.25, 8.69, 14.12, 14.97, 75.25, 6.01, 1.63, 43.3, 114.38, null, null, null, 23.69], "sum_profits": [321.75, 234.71, 437.66, 149.71, 451.5, 6.01, 1.63, 86.6, 114.38, 0.0, 0.0, 0.0, 23.69]}, {"key": "13:30", "label": "13:30–13:59", "is_pause": false, "total": 142, "avg_orders": 1.65, "max_orders": 4, "p95_orders": 3, "net_profit": 1021.37, "worst_float": -74.79, "cuts": 0, "counts": [81, 36, 18, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0], "pcts": [57.04, 25.35, 12.68, 4.93, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "avg_profits": [2.85, 9.35, 15.44, 25.14, null, null, null, null, null, null, null, null, null], "sum_profits": [230.68, 336.7, 277.98, 176.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, {"key": "14:00", "label": "14:00–14:29", "is_pause": false, "total": 141, "avg_orders": 2.16, "max_orders": 13, "p95_orders": 6, "net_profit": 2368.76, "worst_float": -4663.38, "cuts": 0, "counts": [74, 34, 13, 4, 7, 3, 2, 1, 1, 1, 0, 0, 1], "pcts": [52.48, 24.11, 9.22, 2.84, 4.96, 2.13, 1.42, 0.71, 0.71, 0.71, 0.0, 0.0, 0.71], "avg_profits": [2.75, 9.6, 10.67, 3.81, 35.49, 59.72, 13.95, 70.77, 351.37, 782.25, null, null, 25.49], "sum_profits": [203.14, 326.32, 138.69, 15.24, 248.43, 179.16, 27.9, 70.77, 351.37, 782.25, 0.0, 0.0, 25.49]}, {"key": "14:30", "label": "14:30–14:59", "is_pause": false, "total": 121, "avg_orders": 2.06, "max_orders": 9, "p95_orders": 6, "net_profit": 1098.24, "worst_float": -1058.63, "cuts": 0, "counts": [59, 32, 14, 6, 3, 6, 0, 0, 1, 0, 0, 0, 0], "pcts": [48.76, 26.45, 11.57, 4.96, 2.48, 4.96, 0.0, 0.0, 0.83, 0.0, 0.0, 0.0, 0.0], "avg_profits": [3.12, 9.7, 12.79, 5.89, 2.55, 24.07, null, null, 237.12, null, null, null, null], "sum_profits": [184.36, 310.33, 179.02, 35.36, 7.64, 144.41, 0.0, 0.0, 237.12, 0.0, 0.0, 0.0, 0.0]}, {"key": "15:00", "label": "15:00–15:29", "is_pause": false, "total": 131, "avg_orders": 1.94, "max_orders": 8, "p95_orders": 5, "net_profit": 1371.0, "worst_float": -572.81, "cuts": 0, "counts": [73, 27, 18, 4, 3, 2, 2, 2, 0, 0, 0, 0, 0], "pcts": [55.73, 20.61, 13.74, 3.05, 2.29, 1.53, 1.53, 1.53, 0.0, 0.0, 0.0, 0.0, 0.0], "avg_profits": [3.22, 8.5, 10.11, 41.13, 37.59, 20.98, 114.92, 87.56, null, null, null, null, null], "sum_profits": [235.15, 229.6, 182.04, 164.51, 112.77, 41.95, 229.85, 175.13, 0.0, 0.0, 0.0, 0.0, 0.0]}], "levels_overall": [{"level": 1, "count": 839, "pct": 55.09, "avg_profit": 2.89, "sum_profit": 2420.99, "avg_mins": 10.0, "worst_float": -4.27, "cuts": 0}, {"level": 2, "count": 336, "pct": 22.06, "avg_profit": 8.13, "sum_profit": 2731.83, "avg_mins": 22.9, "worst_float": -16.43, "cuts": 0}, {"level": 3, "count": 175, "pct": 11.49, "avg_profit": 12.74, "sum_profit": 2229.94, "avg_mins": 33.4, "worst_float": -40.91, "cuts": 0}, {"level": 4, "count": 72, "pct": 4.73, "avg_profit": 22.28, "sum_profit": 1603.82, "avg_mins": 41.0, "worst_float": -84.63, "cuts": 0}, {"level": 5, "count": 44, "pct": 2.89, "avg_profit": 24.99, "sum_profit": 1099.56, "avg_mins": 61.5, "worst_float": -155.5, "cuts": 0}, {"level": 6, "count": 18, "pct": 1.18, "avg_profit": 35.07, "sum_profit": 631.33, "avg_mins": 58.6, "worst_float": -250.55, "cuts": 0}, {"level": 7, "count": 10, "pct": 0.66, "avg_profit": 95.8, "sum_profit": 957.99, "avg_mins": 91.8, "worst_float": -386.29, "cuts": 0}, {"level": 8, "count": 15, "pct": 0.98, "avg_profit": 139.83, "sum_profit": 2097.4, "avg_mins": 102.7, "worst_float": -716.52, "cuts": 0}, {"level": 9, "count": 4, "pct": 0.26, "avg_profit": 176.84, "sum_profit": 707.34, "avg_mins": 129.6, "worst_float": -1084.95, "cuts": 0}, {"level": 10, "count": 2, "pct": 0.13, "avg_profit": 986.68, "sum_profit": 1973.36, "avg_mins": 51.5, "worst_float": -1564.01, "cuts": 0}, {"level": 11, "count": 1, "pct": 0.07, "avg_profit": 52.04, "sum_profit": 52.04, "avg_mins": 77.7, "worst_float": -2331.61, "cuts": 0}, {"level": 12, "count": 1, "pct": 0.07, "avg_profit": 31.71, "sum_profit": 31.71, "avg_mins": 118.8, "worst_float": -3374.31, "cuts": 0}, {"level": 13, "count": 6, "pct": 0.39, "avg_profit": -1612.28, "sum_profit": -9673.66, "avg_mins": 125.8, "worst_float": -5730.6, "cuts": 2}]}</script>
+  <script>
+    (function () {
+      const rawEl = document.getElementById('app-data');
+      const PAYLOAD = JSON.parse(rawEl.textContent);
+      const META = PAYLOAD.meta;
+      const SLOTS = PAYLOAD.slots; // includes 12:00 pause row
+      const ACTIVE_SLOTS = SLOTS.filter(s => !s.is_pause);
+      const OVERALL_LEVELS = PAYLOAD.levels_overall;
+
+      const fmtInt = new Intl.NumberFormat('th-TH');
+      const fmtDec = new Intl.NumberFormat('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmtPct = new Intl.NumberFormat('th-TH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+      function fmtUSD(v) {
+        if (v === null || v === undefined || Number.isNaN(v)) return '—';
+        const sign = v > 0 ? '+$' : (v < 0 ? '-$' : '$');
+        return sign + fmtDec.format(Math.abs(v));
+      }
+
+      // State
+      let selectedSlotKey = 'ALL'; // 'ALL' or '09:00', etc.
+      let stackMode = 'pct';       // 'pct' | 'cnt'
+      let matrixMode = 'count';    // 'count' | 'pct' | 'avg_profit'
+
+      const selectEl = document.getElementById('slot-select');
+      const chipsEl = document.getElementById('slot-chips');
+
+      // Populate selector & chips
+      const allOpt = document.createElement('option');
+      allOpt.value = 'ALL';
+      allOpt.textContent = 'รวมทั้งวัน (09:00–15:30 น. · 1,523 รอบ)';
+      selectEl.appendChild(allOpt);
+
+      function makeChip(key, text) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-chip' + (key === selectedSlotKey ? ' active' : '');
+        btn.dataset.key = key;
+        btn.textContent = text;
+        btn.addEventListener('click', () => setSelectedSlot(key));
+        return btn;
+      }
+
+      chipsEl.appendChild(makeChip('ALL', 'รวมทั้งวัน'));
+
+      ACTIVE_SLOTS.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.key;
+        opt.textContent = `${s.label} น. (${s.total} รอบ · เฉลี่ย ${fmtDec.format(s.avg_orders)} ไม้)`;
+        selectEl.appendChild(opt);
+        chipsEl.appendChild(makeChip(s.key, s.label));
+      });
+
+      selectEl.addEventListener('change', (e) => setSelectedSlot(e.target.value));
+
+      // Chart instances
+      let stackedChart = null;
+      let avgOrdersChart = null;
+      let levelCountChart = null;
+      let levelProfitChart = null;
+
+      const hasChartJS = typeof window.Chart !== 'undefined';
+      if (!hasChartJS) {
+        document.getElementById('chart-fallback').style.display = 'block';
+      } else {
+        Chart.defaults.font.family = "'IBM Plex Sans Thai', 'Inter', sans-serif";
+        Chart.defaults.color = '#475569';
+      }
+
+      function getActiveSelectionData() {
+        if (selectedSlotKey === 'ALL') {
+          return {
+            title: 'รวมทุกช่วงเวลาทั้งวัน (09:00–15:30 น.)',
+            total: META.total_cycles,
+            avg_orders: META.overall_avg_orders,
+            max_orders: 13,
+            pct_1_4: META.pct_1_to_4,
+            pct_1_5: META.pct_1_to_5,
+            net_profit: META.overall_net_profit,
+            cuts: META.total_cuts,
+            counts: OVERALL_LEVELS.map(l => l.count),
+            pcts: OVERALL_LEVELS.map(l => l.pct),
+            avg_profits: OVERALL_LEVELS.map(l => l.count > 0 ? l.avg_profit : null),
+          };
+        }
+        const s = ACTIVE_SLOTS.find(x => x.key === selectedSlotKey);
+        const c14 = s.counts.slice(0, 4).reduce((a, b) => a + b, 0);
+        const c15 = s.counts.slice(0, 5).reduce((a, b) => a + b, 0);
+        return {
+          title: `ช่วงเวลา ${s.label} น.`,
+          total: s.total,
+          avg_orders: s.avg_orders,
+          max_orders: s.max_orders,
+          pct_1_4: s.total > 0 ? (c14 / s.total * 100) : 0,
+          pct_1_5: s.total > 0 ? (c15 / s.total * 100) : 0,
+          net_profit: s.net_profit,
+          cuts: s.cuts,
+          counts: s.counts,
+          pcts: s.pcts,
+          avg_profits: s.avg_profits,
+        };
+      }
+
+      function updateKPIs() {
+        const d = getActiveSelectionData();
+        document.getElementById('kpi-1-lbl').textContent = selectedSlotKey === 'ALL' ? 'จำนวนรอบทั้งหมด (ทั้งวัน)' : `จำนวนรอบ (${d.title})`;
+        document.getElementById('kpi-1-val').textContent = `${fmtInt.format(d.total)} รอบ`;
+        document.getElementById('kpi-1-cap').textContent = d.cuts > 0
+          ? `ชน SL ระดับ 14 จำนวน ${d.cuts} ครั้ง`
+          : 'ชนะปิดทำกำไรครบ 100% (SL = 0 ครั้ง)';
+
+        document.getElementById('kpi-2-val').textContent = `${fmtDec.format(d.avg_orders)} ไม้`;
+        document.getElementById('kpi-2-cap').textContent = `ไม้สูงสุดที่เคยเปิดถึง: ${d.max_orders} ไม้`;
+
+        document.getElementById('kpi-3-val').textContent = `${fmtPct.format(d.pct_1_4)}%`;
+        document.getElementById('kpi-3-cap').textContent = `และจบภายใน 1–5 ไม้ สูงถึง ${fmtPct.format(d.pct_1_5)}%`;
+
+        const kpi4 = document.getElementById('kpi-4-val');
+        kpi4.textContent = fmtUSD(d.net_profit);
+        kpi4.className = 'kpi-value ' + (d.net_profit >= 0 ? 'positive' : 'negative');
+        document.getElementById('kpi-4-cap').textContent = `เฉลี่ยต่อรอบ ${fmtUSD(d.total > 0 ? d.net_profit / d.total : 0)}`;
+      }
+
+      function buildOverviewCharts() {
+        if (!hasChartJS) return;
+        const labels = ACTIVE_SLOTS.map(s => s.label);
+
+        // Group 1-13 into 4 intuitive risk tiers
+        function getTierData(mode) {
+          const g1 = [], g2_4 = [], g5_8 = [], g9_13 = [];
+          ACTIVE_SLOTS.forEach(s => {
+            const arr = mode === 'pct' ? s.pcts : s.counts;
+            const v1 = arr[0];
+            const v24 = arr.slice(1, 4).reduce((a, b) => a + b, 0);
+            const v58 = arr.slice(4, 8).reduce((a, b) => a + b, 0);
+            const v913 = arr.slice(8, 13).reduce((a, b) => a + b, 0);
+            g1.push(Number(v1.toFixed(2)));
+            g2_4.push(Number(v24.toFixed(2)));
+            g5_8.push(Number(v58.toFixed(2)));
+            g9_13.push(Number(v913.toFixed(2)));
+          });
+          return { g1, g2_4, g5_8, g9_13 };
+        }
+
+        const tiers = getTierData(stackMode);
+        const ctxStack = document.getElementById('stackedSlotChart').getContext('2d');
+        stackedChart = new Chart(ctxStack, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'ไม้ 1 (จบในไม้แรก)', data: tiers.g1, backgroundColor: '#10b981', borderRadius: 2 },
+              { label: 'ไม้ 2–4 (โซนปลอดภัย)', data: tiers.g2_4, backgroundColor: '#0ea5e9', borderRadius: 2 },
+              { label: 'ไม้ 5–8 (ลากปานกลาง)', data: tiers.g5_8, backgroundColor: '#f59e0b', borderRadius: 2 },
+              { label: 'ไม้ 9–13 (ลากลึกอันตราย)', data: tiers.g9_13, backgroundColor: '#ef4444', borderRadius: 2 },
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_, elements) => {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                setSelectedSlot(ACTIVE_SLOTS[idx].key);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    const unit = stackMode === 'pct' ? '%' : ' รอบ';
+                    return `${ctx.dataset.label}: ${stackMode === 'pct' ? fmtPct.format(ctx.parsed.y) : fmtInt.format(ctx.parsed.y)}${unit}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { font: { size: 11.5, weight: '600' }, maxRotation: 35, minRotation: 25 }
+              },
+              y: {
+                stacked: true,
+                max: stackMode === 'pct' ? 100 : undefined,
+                ticks: {
+                  callback: (v) => stackMode === 'pct' ? v + '%' : v
+                },
+                grid: { color: '#eef2f6' }
+              }
+            }
+          }
+        });
+
+        // Chart 2: Average Orders per Slot + Max Level
+        const ctxAvg = document.getElementById('avgOrdersChart').getContext('2d');
+        avgOrdersChart = new Chart(ctxAvg, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                type: 'line',
+                label: 'ไม้สูงสุดที่เคยเปิดถึง',
+                data: ACTIVE_SLOTS.map(s => s.max_orders),
+                borderColor: '#dc2626',
+                backgroundColor: '#dc2626',
+                borderWidth: 2,
+                borderDash: [4, 4],
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                yAxisID: 'yMax',
+              },
+              {
+                type: 'bar',
+                label: 'ค่าเฉลี่ยจำนวนไม้ต่อรอบ',
+                data: ACTIVE_SLOTS.map(s => s.avg_orders),
+                backgroundColor: ACTIVE_SLOTS.map(s =>
+                  s.max_orders <= 4 ? '#059669' : (s.max_orders <= 8 ? '#0f4c81' : '#f59e0b')
+                ),
+                borderRadius: 6,
+                yAxisID: 'yAvg',
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_, elements) => {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                setSelectedSlot(ACTIVE_SLOTS[idx].key);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  afterBody: (items) => {
+                    const s = ACTIVE_SLOTS[items[0].dataIndex];
+                    return `จำนวนทั้งหมด: ${s.total} รอบ | P95: จบไม่เกิน ${s.p95_orders} ไม้`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 11.5, weight: '600' }, maxRotation: 35, minRotation: 25 }
+              },
+              yAvg: {
+                type: 'linear',
+                position: 'left',
+                min: 0,
+                max: 3.0,
+                title: { display: true, text: 'ไม้เฉลี่ยต่อรอบ', font: { size: 11.5, weight: '600' } },
+                grid: { color: '#eef2f6' }
+              },
+              yMax: {
+                type: 'linear',
+                position: 'right',
+                min: 0,
+                max: 14,
+                title: { display: true, text: 'ไม้สูงสุด (ไม้)', font: { size: 11.5, weight: '600' } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+
+        // Update stack toggle buttons
+        document.getElementById('btn-stack-pct').addEventListener('click', () => {
+          stackMode = 'pct';
+          document.getElementById('btn-stack-pct').classList.add('active');
+          document.getElementById('btn-stack-cnt').classList.remove('active');
+          const t = getTierData('pct');
+          stackedChart.data.datasets[0].data = t.g1;
+          stackedChart.data.datasets[1].data = t.g2_4;
+          stackedChart.data.datasets[2].data = t.g5_8;
+          stackedChart.data.datasets[3].data = t.g9_13;
+          stackedChart.options.scales.y.max = 100;
+          stackedChart.update();
+        });
+
+        document.getElementById('btn-stack-cnt').addEventListener('click', () => {
+          stackMode = 'cnt';
+          document.getElementById('btn-stack-cnt').classList.add('active');
+          document.getElementById('btn-stack-pct').classList.remove('active');
+          const t = getTierData('cnt');
+          stackedChart.data.datasets[0].data = t.g1;
+          stackedChart.data.datasets[1].data = t.g2_4;
+          stackedChart.data.datasets[2].data = t.g5_8;
+          stackedChart.data.datasets[3].data = t.g9_13;
+          stackedChart.options.scales.y.max = undefined;
+          stackedChart.update();
+        });
+      }
+
+      function updateDrilldownCharts() {
+        const d = getActiveSelectionData();
+        document.getElementById('drill-title').textContent = `3. เจาะลึกรายไม้ 1 ถึง 13 — ${d.title}`;
+
+        if (!hasChartJS) return;
+        const lvLabels = Array.from({ length: 13 }, (_, i) => `ไม้ ${i + 1}`);
+        const countColors = lvLabels.map((_, i) =>
+          i === 0 ? '#10b981' : (i < 4 ? '#0ea5e9' : (i < 8 ? '#f59e0b' : '#ef4444'))
+        );
+
+        const profitVals = d.avg_profits.map(v => v === null ? 0 : v);
+        const profitColors = d.avg_profits.map(v =>
+          v === null ? '#e2e8f0' : (v >= 0 ? '#059669' : '#dc2626')
+        );
+
+        if (!levelCountChart) {
+          const ctxC = document.getElementById('levelCountChart').getContext('2d');
+          levelCountChart = new Chart(ctxC, {
+            type: 'bar',
+            data: {
+              labels: lvLabels,
+              datasets: [{
+                label: 'จำนวนรอบ',
+                data: d.counts,
+                backgroundColor: countColors,
+                borderRadius: 5,
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => {
+                      const pct = d.pcts[ctx.dataIndex];
+                      return `จำนวน: ${fmtInt.format(ctx.parsed.y)} รอบ (${fmtPct.format(pct)}%)`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, grid: { color: '#eef2f6' } }
+              }
+            }
+          });
+
+          const ctxP = document.getElementById('levelProfitChart').getContext('2d');
+          levelProfitChart = new Chart(ctxP, {
+            type: 'bar',
+            data: {
+              labels: lvLabels,
+              datasets: [{
+                label: 'กำไรเฉลี่ยต่อรอบ ($)',
+                data: profitVals,
+                backgroundColor: profitColors,
+                borderRadius: 5,
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: (ctx) => {
+                      const raw = d.avg_profits[ctx.dataIndex];
+                      const cnt = d.counts[ctx.dataIndex];
+                      if (raw === null || cnt === 0) return 'ไม่มีออเดอร์ที่ไม้นี้ (0 รอบ)';
+                      return `กำไรเฉลี่ย: ${fmtUSD(raw)} ต่อรอบ (จาก ${cnt} รอบ)`;
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: { grid: { display: false } },
+                y: {
+                  grid: { color: '#eef2f6' },
+                  ticks: { callback: (v) => (v < 0 ? '-$' : '$') + fmtInt.format(Math.abs(v)) }
+                }
+              }
+            }
+          });
+        } else {
+          levelCountChart.data.datasets[0].data = d.counts;
+          levelCountChart.options.plugins.tooltip.callbacks.label = (ctx) => {
+            const pct = d.pcts[ctx.dataIndex];
+            return `จำนวน: ${fmtInt.format(ctx.parsed.y)} รอบ (${fmtPct.format(pct)}%)`;
+          };
+          levelCountChart.update();
+
+          levelProfitChart.data.datasets[0].data = profitVals;
+          levelProfitChart.data.datasets[0].backgroundColor = profitColors;
+          levelProfitChart.options.plugins.tooltip.callbacks.label = (ctx) => {
+            const raw = d.avg_profits[ctx.dataIndex];
+            const cnt = d.counts[ctx.dataIndex];
+            if (raw === null || cnt === 0) return 'ไม่มีออเดอร์ที่ไม้นี้ (0 รอบ)';
+            return `กำไรเฉลี่ย: ${fmtUSD(raw)} ต่อรอบ (จาก ${cnt} รอบ)`;
+          };
+          levelProfitChart.update();
+        }
+      }
+
+      function renderMatrixTable() {
+        const thead = document.getElementById('matrix-thead');
+        const tbody = document.getElementById('matrix-tbody');
+        const tfoot = document.getElementById('matrix-tfoot');
+
+        let headHTML = '<th>ช่วงเวลา (ไทย)</th>';
+        for (let lv = 1; lv <= 13; lv++) headHTML += `<th>ไม้ ${lv}</th>`;
+        headHTML += '<th>รวมรอบ</th><th>ไม้เฉลี่ย</th><th>กำไรสุทธิ</th>';
+        thead.innerHTML = headHTML;
+
+        let bodyHTML = '';
+        SLOTS.forEach(s => {
+          if (s.is_pause) {
+            bodyHTML += `<tr class="pause-row"><td><span class="zone-badge" style="background:#94a3b8"></span>${s.label}</td>` +
+              `<td colspan="13" style="text-align:center;color:var(--muted);font-style:italic;">หยุดพักเบรกเที่ยง (Pause 12:00–13:00 น. ไม่เปิดรอบใหม่)</td>` +
+              `<td>—</td><td>—</td><td>—</td></tr>`;
+            return;
+          }
+
+          const dotColor = s.max_orders <= 4 ? '#10b981' : (s.max_orders <= 8 ? '#0ea5e9' : (s.cuts > 0 ? '#dc2626' : '#f59e0b'));
+          const isSel = s.key === selectedSlotKey ? ' class="selected-row"' : '';
+          let row = `<tr data-slot="${s.key}"${isSel}><td><span class="zone-badge" style="background:${dotColor}"></span>${s.label}</td>`;
+
+          for (let i = 0; i < 13; i++) {
+            const cnt = s.counts[i];
+            const pct = s.pcts[i];
+            const avgP = s.avg_profits[i];
+
+            if (cnt === 0) {
+              row += `<td class="cell-zero">—</td>`;
+              continue;
+            }
+
+            let bg = 'transparent';
+            let txt = '';
+            let col = 'inherit';
+
+            if (matrixMode === 'count') {
+              const alpha = Math.min(0.42, 0.06 + (cnt / 99) * 0.36);
+              bg = i < 4 ? `rgba(14, 165, 233, ${alpha.toFixed(2)})` :
+                   (i < 8 ? `rgba(245, 158, 11, ${Math.min(0.45, alpha + 0.1).toFixed(2)})` : `rgba(239, 68, 68, 0.22)`);
+              txt = fmtInt.format(cnt);
+            } else if (matrixMode === 'pct') {
+              const alpha = Math.min(0.42, 0.05 + (pct / 67) * 0.37);
+              bg = i < 4 ? `rgba(16, 185, 129, ${alpha.toFixed(2)})` :
+                   (i < 8 ? `rgba(245, 158, 11, 0.20)` : `rgba(239, 68, 68, 0.22)`);
+              txt = fmtPct.format(pct) + '%';
+            } else {
+              if (avgP < 0) {
+                bg = 'rgba(220, 38, 38, 0.18)';
+                col = '#b91c1c';
+              } else {
+                const alpha = Math.min(0.40, 0.07 + Math.min(1, avgP / 250) * 0.33);
+                bg = `rgba(5, 150, 105, ${alpha.toFixed(2)})`;
+                col = '#065f46';
+              }
+              txt = fmtUSD(avgP);
+            }
+
+            row += `<td style="background:${bg};color:${col};font-weight:${cnt > 0 && i >= 8 ? '700' : '500'}">${txt}</td>`;
+          }
+
+          const netCol = s.net_profit >= 0 ? 'var(--green)' : 'var(--red)';
+          row += `<td style="font-weight:600">${fmtInt.format(s.total)}</td>`;
+          row += `<td style="font-weight:700">${fmtDec.format(s.avg_orders)}</td>`;
+          row += `<td style="font-weight:700;color:${netCol}">${fmtUSD(s.net_profit)}</td></tr>`;
+          bodyHTML += row;
+        });
+        tbody.innerHTML = bodyHTML;
+
+        // Bind row clicks
+        tbody.querySelectorAll('tr[data-slot]').forEach(tr => {
+          tr.addEventListener('click', () => setSelectedSlot(tr.dataset.slot));
+        });
+
+        // Footer summary row
+        let foot = `<tr><td>รวม / เฉลี่ยทั้งวัน</td>`;
+        OVERALL_LEVELS.forEach(lv => {
+          if (matrixMode === 'count') {
+            foot += `<td>${fmtInt.format(lv.count)}</td>`;
+          } else if (matrixMode === 'pct') {
+            foot += `<td>${fmtPct.format(lv.pct)}%</td>`;
+          } else {
+            const c = lv.avg_profit >= 0 ? 'var(--green)' : 'var(--red)';
+            foot += `<td style="color:${c}">${fmtUSD(lv.avg_profit)}</td>`;
+          }
+        });
+        foot += `<td>${fmtInt.format(META.total_cycles)}</td>`;
+        foot += `<td>${fmtDec.format(META.overall_avg_orders)}</td>`;
+        foot += `<td style="color:var(--green)">${fmtUSD(META.overall_net_profit)}</td></tr>`;
+        tfoot.innerHTML = foot;
+      }
+
+      // Matrix mode toggle buttons
+      document.querySelectorAll('button[data-mat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          matrixMode = btn.dataset.mat;
+          document.querySelectorAll('button[data-mat]').forEach(b => b.classList.toggle('active', b === btn));
+          renderMatrixTable();
+        });
+      });
+
+      function setSelectedSlot(key) {
+        selectedSlotKey = key;
+        selectEl.value = key;
+        chipsEl.querySelectorAll('.slot-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.key === key);
+        });
+        updateKPIs();
+        updateDrilldownCharts();
+        renderMatrixTable();
+      }
+
+      // Initial render
+      updateKPIs();
+      buildOverviewCharts();
+      updateDrilldownCharts();
+      renderMatrixTable();
+    })();
+  </script>
+</body>
+</html>
